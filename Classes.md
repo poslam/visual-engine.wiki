@@ -52,15 +52,20 @@ Methods:
 * `determinant() -> float` - find a determinant of given matrix.
 * `inverse() -> Matrix` - create an inverted of given matrix.
 * `gram() -> Matrix` - create a gram matrix, bases in given matrix.
-* `rotate(axes_indecies: list[int], angle: float) -> Matrix` - create a rotated by two given axes and on version of given matrix
+* `rotate(axes_indecies: list[int], angle: float) -> Matrix` - create a rotated by two given axes and on version of given matrix.
 
 
 Also this class supports usual arithmetic operations, that are allowed with matrices. So are they:
 * `matrix1 + matrix2 -> Matrix`
 * `matrix1 - matrix2 -> Matrix`
 * `matrix1 * matrix2 -> Matrix` (matrices should be of correct size, like: nxm * mxr, where n, m, r are of real type)
+* `matrix1 == matrix2 -> Boolean`
+* `matrix * {float, int} == {float, int} * matrix -> Matrix`
+* 
 
-
+There are several functions, providing more comfort while working with that code. For example:
+* `matrix[i][j]` - return an element, placed on row i and column j.
+* `matrix[i][j] = {float, int}` - place an int or float element in row i and column j.
 
 # Vector
 
