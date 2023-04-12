@@ -37,7 +37,9 @@ print(m1.inverse())
 Methods of Matrix are inherited in Vector. 
 
 All methods are called like that:
-`<class_name>.<method_name>(<parameters>)`
+```python
+<class_name>.<method_name>(<parameters>)
+```
 
 Explanation for methods description:
 `<method_name>(<parameter>: <input_type>) -> <output_type>`
