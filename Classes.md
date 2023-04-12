@@ -43,9 +43,7 @@ Explanation for methods description:
 `<method_name>(<parameter>: <input_type>) -> <output_type>`
 
 Methods:
-* ```python
-zero_matrix(rows: int, columns: int) -> Matrix
-```
+* `zero_matrix(rows: int, columns: int) -> Matrix`
 
 
 
