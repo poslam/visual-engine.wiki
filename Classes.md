@@ -52,8 +52,7 @@ Methods:
 * `determinant() -> float` - find a determinant of given matrix.
 * `inverse() -> Matrix` - create an inverted of given matrix.
 * `gram() -> Matrix` - create a gram matrix, bases in given matrix.
-* `rotate(axes_indecies: list[int], angle: float) -> Matrix` - create a rotated by two given axes and on version of given matrix.
-
+* `rotate(axes_indecies: list[int], angle: float) -> Matrix` - create a rotated matrix by two given axes and angle.
 
 Also this class supports usual arithmetic operations, that are allowed with matrices. So are they:
 * `matrix1 + matrix2 -> Matrix`
@@ -61,7 +60,8 @@ Also this class supports usual arithmetic operations, that are allowed with matr
 * `matrix1 * matrix2 -> Matrix` (matrices should be of correct size, like: nxm * mxr, where n, m, r are of real type)
 * `matrix1 == matrix2 -> Boolean`
 * `matrix * {float, int} == {float, int} * matrix -> Matrix`
-* 
+* `matrix1 / matrix2 -> Matrix` (returns multiply of matrix1 and inverted matrix2)
+* `matrix / {int, float} -> Matrix`
 
 There are several functions, providing more comfort while working with that code. For example:
 * `matrix[i][j]` - return an element, placed on row i and column j.
@@ -69,4 +69,77 @@ There are several functions, providing more comfort while working with that code
 
 # Vector
 
-`bbububuubaaaa`
+Initialization example:
+
+```python
+v = Vector([1, 2, 3]) # horizontal vector
+v = Vector([[1], [2], [3]]) # vertical vector
+```
+
+Initialization can be provided, using list[list[float]] and Matrix. 
+
+Example of usage:
+```python
+from src.classes import *
+
+v1 = Vector([1, 2, 3])
+v2 = Matrix([1, 2, 4])
+
+v3 = (v1+v2).transpose()
+v3_transposed = v3.transpose()
+
+scalar = (v1&v3)*2
+
+elem = v4[0][0]
+
+v1[0][0] = elem
+
+print(v1**v2)
+```
+
+Methods of Vector are inherited from Matrix. 
+
+All methods are called like that:
+`<class_name>.<method_name>(<parameters>)`
+
+Explanation for methods description:
+`<method_name>(<parameter>: <input_type>) -> <output_type>`
+
+Methods:
+* `transpose() -> Vector` - create a transposed version of given vector.
+* `rotate(axes_indecies: list[int], angle: float) -> Vector` - create a rotated vector by two given axes and angle (n-dimensional rotation).
+* `len() -> {int, float}` - return length of a vector.
+
+Also this class supports usual arithmetic operations, that are allowed with matrices. So are they:
+* `vector1 + vector2 -> Vector`
+* `vector1 - vector2 -> Vector`
+* `vector1 * vector2 -> Vector` (vector should be of correct size, like: 1xm * mx1, where m if of real type)
+* `vector1 == vector2 -> Boolean`
+* `vector * {float, int} == {float, int} * vector -> Vector`
+* `vector / {int, float} -> Vector`
+
+There are several functions, providing more comfort while working with that code. For example:
+* `vector[i]` - return an element, placed on position i.
+* `vector[i] = {float, int}` - place an int or float element in position i.
+
+# Point
+
+Initialization example:
+
+```python
+p = Point([1, 2, 3])
+```
+
+There are only three operations allowed within this class, due to geometric logic.
+* `point1 == point2 -> Boolean`
+* `point + vector == vector + point -> Point`
+* `point - vector -> Point`
+
+# VectorSpace
+
+Initialization example:
+
+```python
+vs = VectorSpace([Vector([1, 0, 0]), Vector([0, 1, 0]), Vector([0, 0, 1])])
+```
+
