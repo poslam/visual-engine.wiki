@@ -8,11 +8,13 @@ Classes includes all essential objects to work with three dimensions. This would
 
 # Matrix
 
-Initialisation:
+Initialization example:
 
 ```python
 m = Matrix([[1, 2], [3, 4]])
 ```
+
+Initialization can be provided, using list[list[float]] and Vector. 
 
 Example of usage:
 ```python
@@ -37,15 +39,26 @@ print(m1.inverse())
 Methods of Matrix are inherited in Vector. 
 
 All methods are called like that:
-```python
-<class_name>.<method_name>(<parameters>)
-```
+`<class_name>.<method_name>(<parameters>)`
 
 Explanation for methods description:
 `<method_name>(<parameter>: <input_type>) -> <output_type>`
 
 Methods:
-* `zero_matrix(rows: int, columns: int) -> Matrix`
+* `zero_matrix(rows: int, columns: int) -> Matrix` - create a matrix, filled with zeros and size, according to input parameters.
+* `identity_matrix(size: int) -> Matrix` - create an identity matrix (it should be quadratic, so there is only one parameter of size).
+* `matrix.copy() -> Matrix` - create a copy of matrix, given before '.'.
+* `transpose() -> Matrix` - create a transposed version of given matrix.
+* `determinant() -> float` - find a determinant of given matrix.
+* `inverse() -> Matrix` - create an inverted of given matrix.
+* `gram() -> Matrix` - create a gram matrix, bases in given matrix.
+* `rotate(axes_indecies: list[int], angle: float) -> Matrix` - create a rotated by two given axes and on version of given matrix
+
+
+Also this class supports usual arithmetic operations, that are allowed with matrices. So are they:
+* `matrix1 + matrix2 -> Matrix`
+* `matrix1 - matrix2 -> Matrix`
+* `matrix1 * matrix2 -> Matrix` (matrices should be of correct size, like: nxm * mxr, where n, m, r are of real type)
 
 
 
