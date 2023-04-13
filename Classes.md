@@ -146,5 +146,14 @@ vs = VectorSpace([Vector([1, 0, 0]), Vector([0, 1, 0]), Vector([0, 0, 1])])
 Initialization can be provided, using only list[Vector].
 
 Methods:
-* `scalar_product(vector1: Vector, vec2) -> {int, float}` - return a scalar product in arbitrary VectorSpace.
+* `scalar_product(vector1: Vector, vector2: Vector) -> {int, float}` - return a scalar product in arbitrary VectorSpace.
 * `as_vector(point: Point) -> Vector` - return a radius-vector of a given point in arbitrary VectorSpace.
+
+# CoordinateSystem
+
+Initialize:
+```python
+p = Point([1, 2, 3])
+vs = VectorSpace([Vector([1, 0, 0]), Vector([0, 1, 0]), Vector([0, 0, 1])])
+coordinate_system = CoordinateSystem(p, vs)
+```
