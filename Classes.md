@@ -143,3 +143,4 @@ Initialization example:
 vs = VectorSpace([Vector([1, 0, 0]), Vector([0, 1, 0]), Vector([0, 0, 1])])
 ```
 
+Initialization can be provided, using only list[Vector].
