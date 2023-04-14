@@ -36,6 +36,11 @@ m1[0][0] = elem
 print(m1.inverse())
 ```
 
+Fields:
+* `data` - return elements of given matrix in list[list[int, float]] type.
+* `rows` - return number of rows of given matrix.
+* `columns` - return number of columns of given matrix.
+
 Methods of Matrix are inherited in Vector. 
 
 All methods are called like that:
@@ -97,6 +102,11 @@ v1[0][0] = elem
 print(v1**v2)
 ```
 
+Fields:
+* `values` - return elements of given vector in list[int, float] or list[list[int, float]] type (depends on horizontal or vertical the vector is).
+* `size` - return a size of given vector.
+* `is_transposed` - return a boolean value (if given vector is horizontal, the field would be False, if vertical - True).
+
 Methods of Vector are inherited from Matrix. 
 
 All methods are called like that:
@@ -106,6 +116,7 @@ Explanation for methods description:
 `<method_name>(<parameter>: <input_type>) -> <output_type>`
 
 Methods:
+* `as_matrix() -> Matrix` - return a matrix version of given vector.
 * `transpose() -> Vector` - create a transposed version of given vector.
 * `rotate(axes_indecies: list[int], angle: float) -> Vector` - create a rotated vector by two given axes and angle (n-dimensional rotation).
 * `len() -> {int, float}` - return length of a vector.
@@ -114,6 +125,8 @@ Also this class supports usual arithmetic operations, that are allowed with matr
 * `vector1 + vector2 -> Vector`
 * `vector1 - vector2 -> Vector`
 * `vector1 * vector2 -> Vector` (vector should be of correct size, like: 1xm * mx1, where m if of real type)
+* `vector1 ** vector2 -> Vector` (vector product of given vectors in arbitrary VectorSpace)
+* `vector1 & vector2 -> {int, float}` (scalar product of two given vectors)
 * `vector1 == vector2 -> Boolean`
 * `vector * {float, int} == {float, int} * vector -> Vector`
 * `vector / {int, float} -> Vector`
@@ -130,6 +143,9 @@ Initialization example:
 p = Point([1, 2, 3])
 ```
 
+Fields:
+* `size` - return a size of given point.
+
 There are only three operations allowed within this class, due to geometric logic.
 * `point1 == point2 -> Boolean`
 * `point + vector == vector + point -> Point`
@@ -145,13 +161,22 @@ vs = VectorSpace([Vector([1, 0, 0]), Vector([0, 1, 0]), Vector([0, 0, 1])])
 
 Initialization can be provided, using only list[Vector].
 
+Fields:
+* `basis` - return a Matrix of basis vectors.
+* `size` - return a size of basis (number of vectors in basis).
+
 Methods:
 * `scalar_product(vector1: Vector, vector2: Vector) -> {int, float}` - return a scalar product in arbitrary VectorSpace.
 * `as_vector(point: Point) -> Vector` - return a radius-vector of a given point in arbitrary VectorSpace.
 
 # CoordinateSystem
 
-Initialize:
+Fields:
+* `initial_point` - return a point of Point type, that if fundamental in coordinate system.
+* `vs` - return a VectorSpace type object.
+
+Initialization example:
+
 ```python
 p = Point([1, 2, 3])
 vs = VectorSpace([Vector([1, 0, 0]), Vector([0, 1, 0]), Vector([0, 0, 1])])
