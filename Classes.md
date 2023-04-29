@@ -121,13 +121,14 @@ Methods:
 * `transpose() -> Vector` - create a transposed version of given vector.
 * `rotate(axes_indecies: list[int], angle: float) -> Vector` - create a rotated vector by two given axes and angle (n-dimensional rotation).
 * `len() -> {int, float}` - return length of a vector.
+* `norm()` - normalize vector.
 
 Also this class supports usual arithmetic operations, that are allowed with matrices. So are they:
 * `vector1 + vector2 -> Vector`
 * `vector1 - vector2 -> Vector`
 * `vector1 * vector2 -> Vector` (vector should be of correct size, like: 1xm * mx1, where m if of real type)
 * `vector1 ** vector2 -> Vector` (vector product of given vectors in arbitrary VectorSpace)
-* `vector1 & vector2 -> {int, float}` (scalar product of two given vectors)
+* `vector1 & vector2 -> {int, float}` (scalar product of two given vectors in arbitrary VectorSpace)
 * `vector1 == vector2 -> Boolean`
 * `vector * {float, int} == {float, int} * vector -> Vector`
 * `vector / {int, float} -> Vector`
@@ -167,7 +168,6 @@ Fields:
 * `size` - return a size of basis (number of vectors in basis).
 
 Methods:
-* `scalar_product(vector1: Vector, vector2: Vector) -> {int, float}` - return a scalar product in arbitrary VectorSpace.
 * `as_vector(point: Point) -> Vector` - return a radius-vector of a given point in arbitrary VectorSpace.
 
 # CoordinateSystem
