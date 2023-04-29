@@ -71,6 +71,7 @@ Also this class supports usual arithmetic operations, that are allowed with matr
 There are several functions, providing more comfort while working with that code. For example:
 * `matrix[i][j]` - return an element, placed on row i and column j.
 * `matrix[i][j] = {float, int}` - place an int or float element in row i and column j.
+* `matrix[i] = Vector` - return a vector, which is row i.
 
 # Vector
 
