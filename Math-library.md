@@ -4,8 +4,6 @@ This command will import classes into code:
 from lib.math import *
 ```
 
-Math library includes all essential objects to work with two and three dimensions. This would be: Matrix, Vector, Point, VectorSpace and CoordinateSystem.
-
 # Matrix
 
 Initialization example:
