@@ -1,7 +1,7 @@
 This command will import classes into code:
 
 ```python
-from src.classes import *
+from lib.math import *
 ```
 
 Classes includes all essential objects to work with three dimensions. This would be: Matrix, Vector, Point, VectorSpace, CoordinateSystem.
@@ -18,7 +18,7 @@ Initialization can be provided, using list[list[float]] and Vector.
 
 Example of usage:
 ```python
-from src.classes import *
+from lib.math import *
 
 m1 = Matrix([[1, 2], [3, 4]])
 m2 = Matrix([[4, 5], [1, 2]])
@@ -86,7 +86,7 @@ Initialization can be provided, using list[list[float]] and Matrix.
 
 Example of usage:
 ```python
-from src.classes import *
+from lib.math import *
 
 v1 = Vector([1, 2, 3])
 v2 = Matrix([1, 2, 4])
