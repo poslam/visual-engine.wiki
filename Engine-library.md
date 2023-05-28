@@ -17,10 +17,10 @@ Fields:
 # Entity
 
 Fields:
-* `cs` - CoordinateSystem object, coordinate system where Event is made.
-* `id` - unique identifier of the Entity.
+* `cs` - `CoordinateSystem` object, coordinate system where `Event` is made.
+* `id` - unique identifier of the `Entity`.
 
-Every Entity object have some set of parameters or properties, that can be added, changed and removed by merhods bellow.
+Every `Entity` object have some set of parameters or properties, that can be added, changed and removed by merhods bellow.
 
 Methods:
 * `set_property(property: string, value: any)` - add a property.
@@ -41,10 +41,10 @@ Fields:
 * `entities` - list of entities.
 
 Methods:
-* `append(entity: Entity)` - add new entity to the EntityList object.
-* `remove(entity_id: Identifier)` - remove entity by it's id from EntityList object.
-* `get(entity_id: Identifier)` - get entity by it's id from EntityList object.
-* `exec(func, *args, **kwargs)` - do a specific func to all entities from EntitytList object.
+* `append(entity: Entity)` - add new entity to the `EntityList` object.
+* `remove(entity_id: Identifier)` - remove entity by it's id from `EntityList` object.
+* `get(entity_id: Identifier)` - get entity by it's id from `EntityList` object.
+* `exec(func, *args, **kwargs)` - do a specific func to all entities from `EntitytList` object.
 
 Syntax sugar:
-* `EntityList[Identifier]` - get entity by it's id from EntityList object.
+* `EntityList[Identifier]` - get entity by it's id from `EntityList` object.
