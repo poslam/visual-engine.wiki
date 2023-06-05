@@ -14,7 +14,18 @@ Methods:
 * `get_object()` - returns `GameObject` class, inherited from `GameEntity`; it has it's own methods, that would be bellow.
 * `get_camera()` - returns `GameCamera` class, inherited from `GameObject`; it has it's own methods, that would be bellow.
 
-# GameObject
+Example of usage:
+```python
+vs = VectorSpace([Vector([1, 0, 0]), Vector([0, 1, 0]), Vector([0, 0, 1])])
+p1 = Point([0, 0, 0])
+cs = CoordinateSystem(p1, vs)
+
+game = Game(cs, EntityList(Entity))
+
+game.run()
+```
+
+# Object
 
 Fields:
 * `id` - unique identifier of the `Object`.
@@ -36,9 +47,22 @@ Syntax sugar:
 * `Obejct["property"]` - get a value of property from current object.
 * `Object.property` - get a value of property from current object.
 * `Object["property] = "Kirkorov"` - add new property or change existing with new value.
-* `Object.property = "mashina" - add new property or change existing with new value.
+* `Object.property = "mashina"` - add new property or change existing with new value.
 
-# GameCamera
+Example of usage:
+```python
+vs = VectorSpace([Vector([1, 0, 0]), Vector([0, 1, 0]), Vector([0, 0, 1])])
+p1 = Point([0, 0, 0])
+cs = CoordinateSystem(p1, vs)
+
+game = Game(cs, EntityList(Entity))
+
+obj = game.get_object()(position=Point([0, 0, 0]), direction=Vector([1, 1, 1]))
+
+obj.move(Vector([1, 2, 3]))
+```
+
+# Camera
 
 Fields:
 * `id` - unique identifier of the `Camera`.
@@ -59,9 +83,24 @@ Methods:
 * `rotate_3d(angles: list[(int, float)])` - rotate direction vector in 3D.
 * `set_position(position: Point)` - sets position of the object.
 * `set_direction(direction: Vector)` - sets direction of the object.
+* `get_rays_matrix(n: int, m: int)` - return ray matrix, that is send by camera.
 
 Syntax sugar:
 * `Camera["property"]` - get a value of property from current camera.
 * `Camera.property` - get a value of property from current camera.
 * `Camera["property] = "Kirkorov"` - add new property or change existing with new value.
-* `camera.property = "mashina" - add new property or change existing with new value.
+* `Camera.property = "mashina"` - add new property or change existing with new value.
+
+
+Example of usage:
+```python
+vs = VectorSpace([Vector([1, 0, 0]), Vector([0, 1, 0]), Vector([0, 0, 1])])
+p1 = Point([0, 0, 0])
+cs = CoordinateSystem(p1, vs)
+
+game = Game(cs, EntityList(Entity))
+
+camera = game.get_camera()(position=Point([0, 0, 0]), direction=Vector([1, 1, 1]), draw_distance=100, fov=120)
+
+camera.get_rays_matrix(1920, 1080)
+```
