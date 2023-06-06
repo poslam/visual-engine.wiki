@@ -68,7 +68,7 @@ Methods:
 * `intersection_distance(ray: Ray)` - return a distance between ray and plane. If it is None, so func returns -1.
 
 
-# HyperEllpsoid
+# HyperEllipsoid
 
 This is a class, that represents a n-dimensional ellipsoid in the game.
 
@@ -103,3 +103,13 @@ Methods:
 
 # Canvas
 
+Canvas is a field of objects.
+
+Fields:
+* `n` - size of a display in width.
+* `m` - size of a display in height.
+* `distances` - Matrix of distances for a camera to display.
+
+Methods:
+* `draw()` - drawing method.
+* `update(camera: Camera)` - method, that updates distances matrix.
